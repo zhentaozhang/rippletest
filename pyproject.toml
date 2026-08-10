@@ -1,0 +1,75 @@
+[project]
+name = "rippletest"
+version = "0.1.0"
+description = "Test Impact Analysis for pytest — run only the tests your changes affect"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "pytest>=7",
+    "coverage>=7",
+    "pydantic>=2,<3",
+    "tomli>=2; python_version < '3.11'",
+]
+keywords = ["pytest", "test-impact-analysis", "test-selection", "regression-test-selection", "coverage", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+s3 = ["boto3>=1.26"]
+gcs = ["google-cloud-storage>=2.0"]
+agent = ["httpx>=0.27"]
+dev = ["ruff==0.17.6", "mypy>=1.11", "pytest-xdist"]
+test = ["pytest-xdist", "setuptools"]
+
+[project.scripts]
+ripple = "rippletest.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["rippletest*"]
+
+[tool.setuptools.package-data]
+rippletest = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: heavier integration/eval tests; use -m 'not slow' for fast local runs",
+]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "BLE", "C4", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"rippletest/runtime/sandbox_pytest.py" = ["E402"]
+"rippletest/runtime/tracer.py" = ["E402"]
+"tests/**" = ["E501"]

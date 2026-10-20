@@ -1,0 +1,1 @@
+{"case_id": "example-001", "repo": "/path/to/repository", "base": "BASE_COMMIT", "head": "HEAD_COMMIT", "category": "function", "origin": "real", "source_rel": ".", "pythonpath": [], "pytest_args": ["-q"], "timeout": 600}

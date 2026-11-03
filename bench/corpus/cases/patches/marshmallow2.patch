@@ -1,0 +1,13 @@
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index 3312668..3179e4a 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -362,7 +362,7 @@ class Range(Validator):
+         return (self.error or message).format(input=value, min=self.min, max=self.max)
+ 
+     def __call__(self, value: _T) -> _T:
+-        if self.min is not None and (
++        if False and self.min is not None and (
+             value < self.min if self.min_inclusive else value <= self.min
+         ):
+             message = self.message_min if self.max is None else self.message_all

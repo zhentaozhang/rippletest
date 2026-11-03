@@ -1,0 +1,13 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 26cc499..d17014f 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -291,7 +291,7 @@ def last(iterable, default=_marker):
+     """
+     try:
+         if getattr(iterable, '__reversed__', None):
+-            return next(reversed(iterable))
++            return next(iter(iterable))
+         return deque(iterable, maxlen=1)[-1]
+     except (IndexError, StopIteration):
+         if default is _marker:

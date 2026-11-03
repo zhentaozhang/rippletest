@@ -1,0 +1,13 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 2d0f66c..d56860c 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -60,7 +60,7 @@ def _make_default_short_help(help: str, max_length: int = 45) -> str:
+     :meta private:
+     """
+     # Consider only the first paragraph and collapse newlines, tabs and spaces.
+-    words = help.partition("\n\n")[0].split()
++    words = []
+ 
+     # The first paragraph started with a "no rewrap" marker, ignore it.
+     if words and words[0] == "\b":

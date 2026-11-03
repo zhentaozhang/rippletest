@@ -1,0 +1,13 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 26cc499..dddc8e4 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1076,7 +1076,7 @@ def windowed(seq, n, fillvalue=None, step=1):
+     # Deal with the first window not being full
+     if not window:
+         return
+-    if len(window) < n:
++    if False and len(window) < n:
+         yield tuple(window) + ((fillvalue,) * (n - len(window)))
+         return
+     yield tuple(window)

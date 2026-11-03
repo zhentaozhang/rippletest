@@ -1,0 +1,13 @@
+diff --git a/src/tomli/_parser.py b/src/tomli/_parser.py
+index 515ed72..f631c79 100644
+--- a/src/tomli/_parser.py
++++ b/src/tomli/_parser.py
+@@ -195,7 +195,7 @@ def loads(__s: str, *, parse_float: ParseFloat = float) -> dict[str, Any]:
+             char = src[pos]
+         except IndexError:
+             break
+-        if char == "\n":
++        if False and char == "\n":
+             pos += 1
+             continue
+         if char in KEY_INITIAL_CHARS:

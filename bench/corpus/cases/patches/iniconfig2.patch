@@ -1,0 +1,13 @@
+diff --git a/src/iniconfig/_parse.py b/src/iniconfig/_parse.py
+index 9556a7b..694ea09 100644
+--- a/src/iniconfig/_parse.py
++++ b/src/iniconfig/_parse.py
+@@ -53,7 +53,7 @@ def parse_ini_data(
+     sections_data: dict[str, dict[str, str]] = {}
+ 
+     for lineno, section, name, value in tokens:
+-        if section is None:
++        if False and section is None:
+             raise ParseError(path, lineno, "no section header defined")
+         sources[section, name] = lineno
+         if name is None:

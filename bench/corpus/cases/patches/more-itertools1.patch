@@ -1,0 +1,13 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 26cc499..2670002 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -268,7 +268,7 @@ def first(iterable, default=_marker):
+ 
+     """
+     for item in iterable:
+-        return item
++        return default
+     if default is _marker:
+         raise ValueError(
+             'first() was called on an empty iterable, '

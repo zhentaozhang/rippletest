@@ -1,0 +1,13 @@
+diff --git a/src/tomli_w/_writer.py b/src/tomli_w/_writer.py
+index 0f318fc..c4f8c00 100644
+--- a/src/tomli_w/_writer.py
++++ b/src/tomli_w/_writer.py
+@@ -57,7 +57,7 @@ def dumps(
+     obj: Mapping[str, Any], /, *, multiline_strings: bool = False, indent: int = 4
+ ) -> str:
+     ctx = Context(multiline_strings, indent)
+-    return "".join(gen_table_chunks(obj, ctx, name=""))
++    return ""
+ 
+ 
+ def gen_table_chunks(

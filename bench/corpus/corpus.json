@@ -1,0 +1,221 @@
+[
+  {
+    "name": "iniconfig",
+    "url": "https://github.com/pytest-dev/iniconfig.git",
+    "source_rel": "src",
+    "pythonpath": [
+      "src"
+    ],
+    "select_paths": [
+      "src"
+    ],
+    "pip_install": [
+      "hypothesis"
+    ],
+    "depth": 80,
+    "timeout": 120,
+    "safety_mutations": [
+      {
+        "path": "src/iniconfig/_parse.py",
+        "old": "    data = data.removeprefix(UTF8_BOM)\n",
+        "new": "    data = data\n"
+      },
+      {
+        "path": "src/iniconfig/_parse.py",
+        "old": "        if section is None:\n            raise ParseError(path, lineno, \"no section header defined\")\n",
+        "new": "        if False and section is None:\n            raise ParseError(path, lineno, \"no section header defined\")\n"
+      },
+      {
+        "path": "src/iniconfig/_parse.py",
+        "old": "        key_name = name.strip()\n",
+        "new": "        key_name = name\n"
+      }
+    ],
+    "revision": "3ea727eafdc787a008a9ba5f481abd4623607941"
+  },
+  {
+    "name": "tomli",
+    "url": "https://github.com/hukkin/tomli.git",
+    "source_rel": "src",
+    "pythonpath": [
+      "src"
+    ],
+    "select_paths": [
+      "src/tomli"
+    ],
+    "pip_install": [],
+    "depth": 80,
+    "timeout": 120,
+    "safety_mutations": [
+      {
+        "path": "src/tomli/_parser.py",
+        "old": "        if char in KEY_INITIAL_CHARS:\n",
+        "new": "        if False and char in KEY_INITIAL_CHARS:\n"
+      },
+      {
+        "path": "src/tomli/_parser.py",
+        "old": "        while src[pos] in chars:\n            pos += 1\n",
+        "new": "        while False and src[pos] in chars:\n            pos += 1\n"
+      },
+      {
+        "path": "src/tomli/_parser.py",
+        "old": "        if char == \"\\n\":\n            pos += 1\n            continue\n",
+        "new": "        if False and char == \"\\n\":\n            pos += 1\n            continue\n"
+      }
+    ],
+    "revision": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f"
+  },
+  {
+    "name": "tomli-w",
+    "url": "https://github.com/hukkin/tomli-w.git",
+    "source_rel": "src",
+    "pythonpath": [
+      "src"
+    ],
+    "select_paths": [
+      "src/tomli_w"
+    ],
+    "pip_install": [
+      "tomli"
+    ],
+    "depth": 80,
+    "timeout": 120,
+    "safety_mutations": [
+      {
+        "path": "src/tomli_w/_writer.py",
+        "old": "    return \"\".join(gen_table_chunks(obj, ctx, name=\"\"))\n",
+        "new": "    return \"\"\n"
+      },
+      {
+        "path": "src/tomli_w/_writer.py",
+        "old": "    if isinstance(obj, bool):\n        return \"true\" if obj else \"false\"\n",
+        "new": "    if isinstance(obj, bool):\n        return \"true\"\n"
+      },
+      {
+        "path": "src/tomli_w/_writer.py",
+        "old": "    return dec_str if \".\" in dec_str or \"e\" in dec_str else dec_str + \".0\"\n",
+        "new": "    return dec_str\n"
+      }
+    ],
+    "revision": "1210bb6f5708a4dc084cc3deb4a3a3e3939f4d6d"
+  },
+  {
+    "name": "bottle",
+    "url": "https://github.com/bottlepy/bottle.git",
+    "source_rel": ".",
+    "pythonpath": [],
+    "select_paths": [
+      "bottle.py"
+    ],
+    "pip_install": [],
+    "depth": 80,
+    "timeout": 120,
+    "safety_mutations": [
+      {
+        "path": "bottle.py",
+        "old": "    return key.strip().title().replace('_', '-')\n",
+        "new": "    return key\n"
+      },
+      {
+        "path": "bottle.py",
+        "old": "        ts = email.utils.parsedate_tz(ims)\n        return calendar.timegm(ts[:8] + (0, )) - (ts[9] or 0)\n",
+        "new": "        ts = email.utils.parsedate_tz(ims)\n        return None\n"
+      },
+      {
+        "path": "bottle.py",
+        "old": "    if not header or header[:6] != 'bytes=': return\n",
+        "new": "    if not header or header[:6] != 'byte=': return\n"
+      }
+    ],
+    "revision": "4bf4816ab20852a333c72a535b8b8579b4043522"
+  },
+  {
+    "name": "marshmallow",
+    "url": "https://github.com/marshmallow-code/marshmallow.git",
+    "source_rel": "src",
+    "pythonpath": [
+      "src"
+    ],
+    "select_paths": [
+      "src/marshmallow"
+    ],
+    "pip_install": [],
+    "depth": 80,
+    "timeout": 120,
+    "safety_mutations": [
+      {
+        "path": "src/marshmallow/validate.py",
+        "old": "        if self.min is not None and length < self.min:\n",
+        "new": "        if False and self.min is not None and length < self.min:\n"
+      },
+      {
+        "path": "src/marshmallow/validate.py",
+        "old": "        if self.min is not None and (\n            value < self.min if self.min_inclusive else value <= self.min\n        ):\n",
+        "new": "        if False and self.min is not None and (\n            value < self.min if self.min_inclusive else value <= self.min\n        ):\n"
+      },
+      {
+        "path": "src/marshmallow/validate.py",
+        "old": "        try:\n            if value not in self.choices:\n                raise ValidationError(self._format_error(value))\n        except TypeError as error:\n",
+        "new": "        try:\n            if False and value not in self.choices:\n                raise ValidationError(self._format_error(value))\n        except TypeError as error:\n"
+      }
+    ],
+    "revision": "91094c2c2ce05ac4a1a3f8d4748843e6c928d3a4"
+  },
+  {
+    "name": "more-itertools",
+    "url": "https://github.com/more-itertools/more-itertools.git",
+    "source_rel": ".",
+    "pythonpath": [],
+    "select_paths": [
+      "more_itertools"
+    ],
+    "pip_install": [],
+    "depth": 80,
+    "timeout": 300,
+    "safety_mutations": [
+      {
+        "path": "more_itertools/more.py",
+        "old": "    for item in iterable:\n        return item\n    if default is _marker:\n",
+        "new": "    for item in iterable:\n        return default\n    if default is _marker:\n"
+      },
+      {
+        "path": "more_itertools/more.py",
+        "old": "        if getattr(iterable, '__reversed__', None):\n            return next(reversed(iterable))\n        return deque(iterable, maxlen=1)[-1]\n",
+        "new": "        if getattr(iterable, '__reversed__', None):\n            return next(iter(iterable))\n        return deque(iterable, maxlen=1)[-1]\n"
+      },
+      {
+        "path": "more_itertools/more.py",
+        "old": "    if not window:\n        return\n    if len(window) < n:\n",
+        "new": "    if not window:\n        return\n    if False and len(window) < n:\n"
+      }
+    ],
+    "revision": "38a26e64cb4527d8130cc1c64bb182cd3841946e"
+  },
+  {
+    "name": "click",
+    "url": "https://github.com/pallets/click.git",
+    "source_rel": "src",
+    "pythonpath": [
+      "src"
+    ],
+    "select_paths": [
+      "src/click"
+    ],
+    "pip_install": [],
+    "depth": 80,
+    "timeout": 120,
+    "safety_mutations": [
+      {
+        "path": "src/click/utils.py",
+        "old": "    if nl:\n        if isinstance(out, str):\n            out += \"\\n\"\n        else:\n            out += b\"\\n\"\n",
+        "new": "    if False and nl:\n        if isinstance(out, str):\n            out += \"\\n\"\n        else:\n            out += b\"\\n\"\n"
+      },
+      {
+        "path": "src/click/utils.py",
+        "old": "    # Consider only the first paragraph and collapse newlines, tabs and spaces.\n    words = help.partition(\"\\n\\n\")[0].split()\n",
+        "new": "    # Consider only the first paragraph and collapse newlines, tabs and spaces.\n    words = []\n"
+      }
+    ],
+    "revision": "656c391b60c93f2cb052967f7e9c66a8d678900d"
+  }
+]

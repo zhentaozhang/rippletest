@@ -1,0 +1,13 @@
+diff --git a/src/iniconfig/_parse.py b/src/iniconfig/_parse.py
+index 9556a7b..0404ab3 100644
+--- a/src/iniconfig/_parse.py
++++ b/src/iniconfig/_parse.py
+@@ -40,7 +40,7 @@ def parse_ini_data(
+         - sections_data: mapping of section -> {name -> value}
+         - sources: mapping of (section, name) -> line number
+     """
+-    data = data.removeprefix(UTF8_BOM)
++    data = data
+ 
+     tokens = parse_lines(
+         path,

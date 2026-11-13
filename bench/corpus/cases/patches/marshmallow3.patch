@@ -1,0 +1,13 @@
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index 3312668..e69802e 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -620,7 +620,7 @@ class OneOf(Validator):
+ 
+     def __call__(self, value: typing.Any) -> typing.Any:
+         try:
+-            if value not in self.choices:
++            if False and value not in self.choices:
+                 raise ValidationError(self._format_error(value))
+         except TypeError as error:
+             raise ValidationError(self._format_error(value)) from error

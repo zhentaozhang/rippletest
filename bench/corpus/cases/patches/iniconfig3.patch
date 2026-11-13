@@ -1,0 +1,13 @@
+diff --git a/src/iniconfig/_parse.py b/src/iniconfig/_parse.py
+index 9556a7b..4d6f54c 100644
+--- a/src/iniconfig/_parse.py
++++ b/src/iniconfig/_parse.py
+@@ -157,7 +157,7 @@ def _parseline(
+                 raise ParseError(path, lineno, f"unexpected line: {line!r}") from None
+ 
+         # Strip key name (always for backward compatibility, optionally with unicode awareness)
+-        key_name = name.strip()
++        key_name = name
+ 
+         # Strip value
+         value = value.strip()

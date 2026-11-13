@@ -1,0 +1,13 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 2d0f66c..8ba3a6d 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -298,7 +298,7 @@ def echo(
+         case _:
+             out = str(message)
+ 
+-    if nl:
++    if False and nl:
+         if isinstance(out, str):
+             out += "\n"
+         else:

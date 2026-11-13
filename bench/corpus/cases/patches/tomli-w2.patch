@@ -1,0 +1,13 @@
+diff --git a/src/tomli_w/_writer.py b/src/tomli_w/_writer.py
+index 0f318fc..50b63d8 100644
+--- a/src/tomli_w/_writer.py
++++ b/src/tomli_w/_writer.py
+@@ -99,7 +99,7 @@ def gen_table_chunks(
+ 
+ def format_literal(obj: object, ctx: Context, *, nest_level: int = 0) -> str:
+     if isinstance(obj, bool):
+-        return "true" if obj else "false"
++        return "true"
+     if isinstance(obj, (int, float, date, datetime)):
+         return str(obj)
+     if isinstance(obj, time):

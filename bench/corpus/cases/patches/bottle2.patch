@@ -1,0 +1,13 @@
+diff --git a/bottle.py b/bottle.py
+index 196f7d8..4c239af 100755
+--- a/bottle.py
++++ b/bottle.py
+@@ -2866,7 +2866,7 @@ def parse_date(ims):
+     """ Parse rfc1123, rfc850 and asctime timestamps and return UTC epoch. """
+     try:
+         ts = email.utils.parsedate_tz(ims)
+-        return calendar.timegm(ts[:8] + (0, )) - (ts[9] or 0)
++        return None
+     except (TypeError, ValueError, IndexError, OverflowError):
+         return None
+ 

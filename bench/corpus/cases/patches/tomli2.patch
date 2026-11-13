@@ -1,0 +1,13 @@
+diff --git a/src/tomli/_parser.py b/src/tomli/_parser.py
+index 515ed72..1c89084 100644
+--- a/src/tomli/_parser.py
++++ b/src/tomli/_parser.py
+@@ -332,7 +332,7 @@ class Output:
+ 
+ def skip_chars(src: str, pos: Pos, chars: Iterable[str]) -> Pos:
+     try:
+-        while src[pos] in chars:
++        while False and src[pos] in chars:
+             pos += 1
+     except IndexError:
+         pass

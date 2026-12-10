@@ -1,0 +1,49 @@
+{
+ "cases": 15,
+ "ok_cases": 15,
+ "error_cases": 0,
+ "total_candidates": 55,
+ "total_evaluated": 55,
+ "total_killed": 15,
+ "total_survived": 40,
+ "conditional_kill_rate": 0.2727,
+ "strict_kill_rate": 0.2727,
+ "evaluated_fraction": 1.0,
+ "total_inconclusive": 0,
+ "total_skipped_budget": 0,
+ "oracle_checked": 40,
+ "oracle_missed": 0,
+ "oracle_mismatch_rate": 0.0,
+ "probe_only_sec_p50": 0.975,
+ "probe_only_sec_p95": 1.7481,
+ "head_run_sec_p50": 0.983,
+ "head_run_sec_p95": 4.7562,
+ "probe_wall_sec_p50": 2.9379,
+ "probe_wall_sec_p95": 7.6675,
+ "by_category": {
+  "real_source_only": {
+   "cases": 3,
+   "evaluated_mutants": 2,
+   "killed": 2,
+   "survived": 0,
+   "probe_only_sec_p50": 0.554
+  },
+  "real_with_tests": {
+   "cases": 7,
+   "evaluated_mutants": 13,
+   "killed": 13,
+   "survived": 0,
+   "probe_only_sec_p50": 0.762
+  },
+  "synthetic_weak_tests": {
+   "cases": 5,
+   "evaluated_mutants": 40,
+   "killed": 0,
+   "survived": 40,
+   "probe_only_sec_p50": 1.508
+  }
+ },
+ "by_status": {
+  "ok": 15
+ }
+}

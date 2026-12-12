@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+    branches: [main, local-dev]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install ruff
+        run: python -m pip install "ruff==0.17.6"
+      - name: Ruff
+        run: ruff check .
+      - name: Byte-compile
+        run: python -m compileall -q rippletest tests
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install package and mypy
+        run: python -m pip install ".[dev]"
+      - name: Mypy
+        run: mypy rippletest
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install bubblewrap
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+      - name: Allow unprivileged user namespaces
+        if: runner.os == 'Linux'
+        run: |
+          if sudo sysctl -n kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          if sudo sysctl -n kernel.unprivileged_userns_clone >/dev/null 2>&1; then
+            sudo sysctl -w kernel.unprivileged_userns_clone=1
+          fi
+      - name: Install package and test tools
+        run: |
+          python -m pip install --upgrade pip
+          cp -R . "$RUNNER_TEMP/ripple-src"
+          cd "$RUNNER_TEMP/ripple-src"
+          python -m pip install ".[agent,test]"
+      - name: Verify Linux sandbox backend
+        if: runner.os == 'Linux'
+        run: |
+          python -c "from rippletest.runtime import os_sandbox; backend = os_sandbox.backend_name(); assert backend == 'bwrap', backend"
+      - name: Run tests
+        run: pytest

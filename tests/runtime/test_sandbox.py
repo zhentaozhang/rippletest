@@ -225,36 +225,36 @@ def test_timeout_kills_process_tree_and_prunes_worktree(tmp_path):
         "test_hang.py": (
             "import os, subprocess, sys, time\n\n"
             "def test_hang():\n"
-            "    child = subprocess.Popen([\n"
-            "        sys.executable, '-c', 'import time; time.sleep(60)'])\n"
-            "    with open(os.environ['PID_FILE'], 'w') as fh:\n"
-            "        fh.write(str(child.pid))\n"
+            "    code = (\n"
+            "        'import os, time\\n'\n"
+            "        'beat = os.environ[\"HEARTBEAT_FILE\"]\\n'\n"
+            "        'n = 0\\n'\n"
+            "        'while True:\\n'\n"
+            "        '    n += 1\\n'\n"
+            "        '    with open(beat, \"w\") as fh:\\n'\n"
+            "        '        fh.write(str(n))\\n'\n"
+            "        '    time.sleep(0.05)\\n'\n"
+            "    )\n"
+            "    subprocess.Popen([sys.executable, '-c', code])\n"
             "    time.sleep(60)\n"
         ),
     })
-    pid_file = str(tmp_path / "child.pid")
+    heartbeat_file = str(tmp_path / "heartbeat.txt")
     sandbox_wt = SandboxWorktree.for_head(root)
     worktree_root = sandbox_wt.worktree_root
     try:
         with pytest.raises(subprocess.TimeoutExpired):
             run_sandbox_pytest(
                 sandbox_wt, ["-q", "test_hang.py"], timeout=1.0,
-                extra_env={"PID_FILE": pid_file},
+                extra_env={"HEARTBEAT_FILE": heartbeat_file},
             )
     finally:
         sandbox_wt.close()
-    with open(pid_file, encoding="utf-8") as fh:
-        child_pid = int(fh.read())
-    deadline = time.time() + 2.0
-    alive = True
-    while time.time() < deadline:
-        try:
-            os.kill(child_pid, 0)
-        except ProcessLookupError:
-            alive = False
-            break
-        time.sleep(0.05)
-    assert not alive, f"child process {child_pid} survived timeout"
+    with open(heartbeat_file, encoding="utf-8") as fh:
+        beat = fh.read()
+    time.sleep(0.3)
+    with open(heartbeat_file, encoding="utf-8") as fh:
+        assert fh.read() == beat, "child process survived timeout"
     assert not os.path.exists(worktree_root)
     listing = subprocess.run(
         ["git", "-C", root, "worktree", "list", "--porcelain"],

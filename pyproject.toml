@@ -35,7 +35,7 @@ s3 = ["boto3>=1.26"]
 gcs = ["google-cloud-storage>=2.0"]
 agent = ["httpx>=0.27"]
 dev = ["ruff==0.17.6", "mypy>=1.11", "pytest-xdist"]
-test = ["pytest-xdist", "setuptools"]
+test = ["pytest-cov", "pytest-xdist", "setuptools"]
 
 [project.scripts]
 ripple = "rippletest.cli:main"
@@ -68,6 +68,7 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "BLE", "C4", "RUF"]
+ignore = ["RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "rippletest/runtime/sandbox_pytest.py" = ["E402"]

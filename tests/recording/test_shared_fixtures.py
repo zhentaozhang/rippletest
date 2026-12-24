@@ -139,7 +139,8 @@ def test_session_to_module_fixture_propagation(tmp_path):
 
 
 # xdist 多 worker 下合并 fixture 归因,使结果与单进程一致。
-def test_xdist_workers_merge_fixture_attribution(tmp_path):
+def test_xdist_workers_merge_fixture_attribution(tmp_path, monkeypatch):
+    monkeypatch.delenv("PYTEST_DISABLE_PLUGIN_AUTOLOAD", raising=False)
     pytest.importorskip("xdist")
     root = str(tmp_path)
     _project(root, {
